@@ -1,1 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1421">
+  <meta name="description" content="JPN interactive 3D conceptual model: four evolutionary streams, distributed human decision networks, management of Matter, Energy and Space, outcomes and feedback.">
+  <title>JPN Interactive Systems Explorer | Four Evolutionary Streams</title>
+  <style>
+    :root{color-scheme:dark;--bg:#091321;--panel:#122237;--panel2:#172b40;--text:#f0f5f9;--muted:#b1c0ce;--faint:#7f93a8;--line:rgba(183,207,228,.16);--gold:#d8b36e;--blue:#8dcae3;--green:#8bc6a2;--violet:#b5a3f2;--cyan:#72d1ce}
+    *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 24% 0%,#14283c 0%,var(--bg) 55%);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:var(--blue);text-underline-offset:3px}button,input{font:inherit}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .top{border-bottom:1px solid var(--line);background:rgba(9,19,33,.82);backdrop-filter:blur(14px)}.top-inner{max-width:1500px;margin:auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none}.brand-mark{width:39px;height:39px;border:1px solid #987b4e;color:var(--gold);border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:800;letter-spacing:.08em}.brand strong{display:block;font-size:.83rem;letter-spacing:.13em}.brand small{display:block;color:var(--faint);font-size:.67rem;letter-spacing:.14em;text-transform:uppercase}.top-links{display:flex;gap:18px;align-items:center;font-size:.88rem}.top-links a{text-decoration:none;color:var(--muted)}.top-links a:hover{color:white}
+    .wrap{max-width:1500px;margin:auto;padding:28px 22px 40px}.intro{max-width:980px;margin:5px 0 24px}.eyebrow{text-transform:uppercase;letter-spacing:.17em;font-size:.73rem;color:var(--gold);font-weight:800}.intro h1{font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.04em;line-height:1.08;margin:11px 0 13px}.intro p{max-width:850px;color:#c4d0dc;font-size:1.04rem;margin:0}.formula{margin-top:17px;color:var(--gold);font:1.12rem/1.5 ui-serif,Georgia,serif;overflow-wrap:anywhere}
+    .workspace{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:stretch}.stage{position:relative;min-height:690px;border:1px solid rgba(144,190,221,.2);border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 48% 45%,rgba(40,83,116,.25),rgba(4,11,20,.96) 70%);box-shadow:0 22px 60px rgba(0,0,0,.26)}#scene{position:absolute;inset:0}#scene canvas{width:100%;height:100%;display:block}.stage-head{position:absolute;top:17px;left:18px;right:18px;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}.stage-title{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:#c4d3e1;font-weight:800;text-shadow:0 2px 10px #000}.stage-sub{display:block;font-size:.76rem;letter-spacing:0;text-transform:none;color:var(--faint);font-weight:500;margin-top:4px}.stage-tag{border:1px solid rgba(213,177,109,.45);border-radius:999px;padding:6px 10px;font-size:.72rem;color:#e8cb96;background:rgba(9,19,33,.6);white-space:nowrap}
+    .legend{position:absolute;z-index:2;left:15px;right:15px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}.legend span{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(187,211,230,.16);background:rgba(7,15,25,.74);border-radius:999px;padding:5px 9px;color:#c2cfdb;font-size:.72rem}.dot{display:inline-block;width:8px;height:8px;border-radius:50%}.hint{position:absolute;right:17px;bottom:58px;color:#8fa3b7;font-size:.72rem;text-align:right;pointer-events:none}
+    .side{background:linear-gradient(180deg,rgba(19,36,56,.96),rgba(13,27,44,.96));border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:17px}.side h2{font-size:1.12rem;margin:0}.side-intro{font-size:.86rem;color:var(--muted);margin:0}.control-block{border-top:1px solid var(--line);padding-top:15px}.control-block h3{font-size:.82rem;margin:0 0 10px;color:#e0e8ef;letter-spacing:.04em}.range-row{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.83rem;color:#d6e0e9}.range-row output{color:var(--gold);font-variant-numeric:tabular-nums}.range-help{font-size:.72rem;color:var(--faint);margin:4px 0 10px}.range{width:100%;accent-color:var(--gold)}.checkline{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.83rem;margin:8px 0}.checkline input{accent-color:var(--gold);width:16px;height:16px}.actions{display:flex;flex-wrap:wrap;gap:8px}.btn{border:1px solid rgba(216,179,110,.6);border-radius:999px;background:var(--gold);color:#18202a;padding:9px 13px;font-size:.78rem;font-weight:800;cursor:pointer}.btn.secondary{background:transparent;color:var(--text);border-color:var(--line)}.btn:hover{filter:brightness(1.08)}.selected{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:13px;padding:13px;min-height:145px}.selected .label{font-size:.67rem;color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:.12em}.selected h3{font-size:1rem;margin:5px 0 7px}.selected p{font-size:.82rem;color:var(--muted);margin:0}.status{font-size:.72rem;color:var(--faint);margin-top:auto;min-height:1.2em}.notice{border-left:3px solid var(--gold);background:rgba(216,179,110,.08);padding:12px 14px;border-radius:0 10px 10px 0;color:#cbd5de;font-size:.78rem}.after{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:16px}.info-card{background:rgba(18,34,55,.75);border:1px solid var(--line);border-radius:16px;padding:18px}.info-card h2{font-size:1rem;margin:0 0 8px}.info-card p,.info-card li{color:var(--muted);font-size:.84rem}.info-card p{margin:0}.info-card ul{margin:8px 0 0;padding-left:19px}.sequence{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}.sequence span{font-size:.75rem;color:#d8e2eb;border:1px solid var(--line);border-radius:9px;padding:6px 8px;background:rgba(255,255,255,.025)}.sequence b{color:var(--gold);font-size:.78rem}.footer{max-width:1500px;margin:auto;padding:0 22px 30px;color:var(--faint);font-size:.78rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.fallback{position:absolute;inset:65px 18px 70px;z-index:3;display:none;overflow:auto;background:rgba(8,17,29,.94);border:1px solid var(--line);border-radius:14px;padding:20px}.fallback h3{margin-top:0}.fallback p{color:var(--muted)}.fallback .sequence{margin-bottom:16px}
+    @media(max-width:1050px){.workspace{grid-template-columns:1fr}.stage{min-height:620px}.side{display:grid;grid-template-columns:1fr 1fr}.side>h2,.side>.side-intro,.side>.selected,.side>.status,.side>.notice{grid-column:1/-1}.control-block{border-top:1px solid var(--line)}.status{margin-top:0}}
+    @media(max-width:650px){.top-inner{padding:12px 15px}.top-links{gap:10px;font-size:.76rem}.top-links a:nth-child(2){display:none}.wrap{padding:22px 13px 30px}.intro h1{font-size:2.2rem}.stage{min-height:570px}.stage-tag{font-size:.63rem}.stage-sub{max-width:220px}.hint{display:none}.side{display:flex;padding:16px}.after{grid-template-columns:1fr}.footer{padding-inline:14px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <header class="top"><div class="top-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">JPN</span><span><strong>JUSTICE PHYSICS</strong><small>Nalanda · Open Research</small></span></a>
+    <nav class="top-links" aria-label="Page links"><a href="index.html">← Landing page</a><a href="https://threejs.org/manual/" target="_blank" rel="noopener">Three.js documentation ↗</a></nav>
+  </div></header>
+  <main class="wrap">
+    <section class="intro">
+      <div class="eyebrow">JPN · Interactive systems explorer · Demonstrator 01</div>
+      <h1>Four evolutionary streams.<br><span style="color:var(--gold)">One connected decision architecture.</span></h1>
+      <p>Explore how cosmic, biological, human interpretation-based and civilization-based processes can interact through a distributed human decision network, influence the management of Matter, Energy and Space, and produce outcomes that generate further feedback.</p>
+      <div class="formula">Conditionₙ(t) { Interactionₙ[(M, E, S), (Fᵢₙₜᵣₐ, F꜀ᵣₒₛₛ, D, T)] }</div>
+    </section>
 
+    <section class="workspace" aria-label="Interactive 3D model and controls">
+      <div class="stage" id="stage">
+        <div id="scene" aria-label="Interactive Three.js 3D systems model"></div>
+        <div class="stage-head"><div class="stage-title">JPN systems architecture <span class="stage-sub">Drag to rotate · Scroll or pinch to zoom · Select a node to inspect it</span></div><div class="stage-tag">CONCEPTUAL MODEL · NOT A PREDICTIVE SIMULATION</div></div>
+        <div class="hint">Orbit · Zoom · Pan<br>Tap / click nodes to inspect</div>
+        <div class="legend" aria-label="Model legend">
+          <span><i class="dot" style="background:#d8b36e"></i>Cosmic</span><span><i class="dot" style="background:#8bc6a2"></i>Biological</span><span><i class="dot" style="background:#b5a3f2"></i>Interpretation</span><span><i class="dot" style="background:#8dcae3"></i>Civilization</span><span><i class="dot" style="background:#72d1ce"></i>Decision network</span><span><i class="dot" style="background:#72d1ce"></i>F_intra · within-system feedback</span><span><i class="dot" style="background:#e1a47b"></i>F_cross · cross-boundary feedback</span></div>
+        <div class="fallback" id="fallback">
+          <h3>Interactive 3D view is unavailable in this browser.</h3>
+          <p>The model structure is still available below. Try a current desktop browser with WebGL enabled and an internet connection so the Three.js module can load from its CDN.</p>
+          <div class="sequence"><span>Cosmic</span><b>↘</b><span>Biological</span><b>↘</b><span>Human interpretation</span><b>↘</b><span>Civilization</span></div>
+          <div class="sequence"><span>Distributed human decision network</span><b>→</b><span>Management of M · E · S</span><b>→</b><span>Human life + development outcomes</span><b>↺</b><span>Feedback</span></div>
+          <p>Controls and explanatory descriptions remain available in the page panel.</p>
+        </div>
+      </div>
+
+      <aside class="side">
+        <h2>Explore the model</h2>
+        <p class="side-intro">Select a node in the 3D view or use the controls to examine the conceptual relationships.</p>
+        <div class="selected" aria-live="polite"><div class="label">Selected component</div><h3 id="selectedTitle">The whole architecture</h3><p id="selectedText">Four interacting evolutionary streams shape conditions and capabilities. Human decisions are distributed across people and institutions; they influence resource management, outcomes and subsequent feedback.</p></div>
+        <div class="control-block">
+          <h3>Conceptual variables</h3>
+          <div class="range-row"><label for="distanceRange">Effective distance</label><output id="distanceValue">42 / 100</output></div>
+          <p class="range-help">Illustrative separation between connected system layers. Not a measured distance.</p>
+          <input class="range" id="distanceRange" type="range" min="0" max="100" value="42">
+          <div class="range-row" style="margin-top:13px"><label for="latencyRange">Feedback delay</label><output id="latencyValue">38 / 100</output></div>
+          <p class="range-help">Illustrative delay of moving feedback signals. Not a calibrated time model.</p>
+          <input class="range" id="latencyRange" type="range" min="0" max="100" value="38">
+        </div>
+        <div class="control-block">
+          <h3>Display layers</h3>
+          <label class="checkline"><input id="showFeedback" type="checkbox" checked> Show feedback pathways</label>
+          <label class="checkline"><input id="showLabels" type="checkbox" checked> Show node labels</label>
+          <label class="checkline"><input id="showParticles" type="checkbox" checked> Animate flow particles</label>
+        </div>
+        <div class="control-block">
+          <h3>View controls</h3>
+          <div class="actions"><button class="btn" id="resetView" type="button">Reset view</button><button class="btn secondary" id="pauseFlow" type="button">Pause flow</button><button class="btn secondary" id="autoRotate" type="button">Auto-rotate: off</button></div>
+        </div>
+        <div class="notice"><strong>Interpretation safeguard:</strong> the sliders change only the visual spacing and animation of this conceptual model. They do not calculate real-world effects or establish that distance necessarily causes delay.</div>
+        <div class="status" id="status" role="status">Initializing 3D environment…</div>
+      </aside>
+    </section>
+
+    <section class="after">
+      <article class="info-card">
+        <h2>How to read the flow</h2>
+        <p>The streams are analytically distinct and operate through different mechanisms and timescales. They are shown together because the JPN model investigates how their conditions and capabilities can meet through distributed human decisions.</p>
+        <div class="sequence"><span>Four evolutionary streams</span><b>→</b><span>Distributed decision network</span><b>→</b><span>Management of M · E · S</span><b>→</b><span>Intended + unintended outcomes</span><b>↺</b><span>Feedback</span></div>
+      </article>
+      <article class="info-card">
+        <h2>Research status and caution</h2>
+        <ul><li>This is a conceptual visualization of JPN's working architecture.</li><li>It is not a validated universal law, causal model or predictive simulator.</li><li>Each connection requires its own mechanism, boundary, evidence and alternative-explanation review.</li><li>System performance must be examined alongside population-experienced outcomes and their distribution.</li></ul>
+      </article>
+    </section>
+  </main>
+  <footer class="footer"><span>JPN — Justice Physics, Nalanda · Interactive Systems Explorer v1.0</span><span>3D engine: Three.js r187 · MIT License · <a href="https://github.com/mrdoob/three.js" target="_blank" rel="noopener">Project source</a></span></footer>
+
+  <script type="module">
+    const statusEl = document.getElementById('status');
+    const fallbackEl = document.getElementById('fallback');
+    const setStatus = (message) => { statusEl.textContent = message; };
+    try {
+      const THREE = await import('three');
+      const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+      const host = document.getElementById('scene');
+      const stage = document.getElementById('stage');
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x081321, 0.012);
+      const camera = new THREE.PerspectiveCamera(43, 1, 0.1, 120);
+      camera.position.set(0, 0.35, 21);
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      host.appendChild(renderer.domElement);
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.055;
+      controls.minDistance = 11;
+      controls.maxDistance = 38;
+      controls.maxPolarAngle = Math.PI * 0.85;
+      controls.target.set(0, 0, 0);
+
+      scene.add(new THREE.AmbientLight(0x9cb8d0, 1.35));
+      const keyLight = new THREE.PointLight(0x8bc9e6, 115, 42); keyLight.position.set(-2, 7, 10); scene.add(keyLight);
+      const warmLight = new THREE.PointLight(0xd8b36e, 75, 35); warmLight.position.set(7, -3, 6); scene.add(warmLight);
+
+      // Low-density star field provides depth without competing with the research structure.
+      const starCount = 430;
+      const starPositions = new Float32Array(starCount * 3);
+      for (let i = 0; i < starCount; i++) {
+        starPositions[i * 3] = (Math.random() - 0.5) * 38;
+        starPositions[i * 3 + 1] = (Math.random() - 0.5) * 23;
+        starPositions[i * 3 + 2] = -8 - Math.random() * 18;
+      }
+      const starGeometry = new THREE.BufferGeometry(); starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+      const stars = new THREE.Points(starGeometry, new THREE.PointsMaterial({ color: 0x8da9c4, size: 0.045, transparent: true, opacity: 0.68 })); scene.add(stars);
+
+      const palette = { cosmic: 0xd8b36e, biological: 0x8bc6a2, interpretation: 0xb5a3f2, civilization: 0x8dcae3, decision: 0x72d1ce, matter: 0xc5a77b, energy: 0xf0c96e, space: 0x79b5d7, life: 0x8bc6a2, development: 0x8dcae3, external: 0xe1a47b };
+      const nodeMap = new Map();
+      const nodeGroups = [];
+      const clickable = [];
+      const allLabels = [];
+      const linkObjects = [];
+      const flowParticles = [];
+      let showFeedback = true;
+      let showLabels = true;
+      let showParticles = true;
+      let flowPaused = false;
+      let autoRotate = false;
+      let distance = 42;
+      let delay = 38;
+      let lastTime = 0;
+
+      function makeLabel(text, colorHex) {
+        const canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = 112;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = 'rgba(5,13,23,0.78)';
+        ctx.beginPath(); ctx.roundRect(8, 9, 496, 94, 22); ctx.fill();
+        ctx.strokeStyle = 'rgba(180,207,229,0.25)'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.fillStyle = `#${colorHex.toString(16).padStart(6, '0')}`;
+        ctx.font = '700 33px Inter, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(text, 256, 56, 460);
+        const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace;
+        const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false, opacity: 0.94 });
+        const sprite = new THREE.Sprite(material); sprite.scale.set(2.65, 0.58, 1); sprite.position.set(0, -0.83, 0.15);
+        allLabels.push(sprite); return sprite;
+      }
+
+      function addNode(id, title, description, color, position, size = 0.43, category = '') {
+        const group = new THREE.Group(); group.position.copy(position); group.userData.nodeId = id; scene.add(group);
+        const sphere = new THREE.Mesh(new THREE.SphereGeometry(size, 36, 28), new THREE.MeshStandardMaterial({ color, roughness: 0.27, metalness: 0.25, emissive: color, emissiveIntensity: 0.18 }));
+        sphere.userData.nodeId = id; sphere.userData.title = title; group.add(sphere); clickable.push(sphere);
+        const halo = new THREE.Mesh(new THREE.SphereGeometry(size * 1.42, 28, 20), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.075, side: THREE.BackSide })); group.add(halo);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(size * 1.35, 0.012, 8, 70), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.5 })); ring.rotation.x = 0.9; ring.rotation.y = 0.28; group.add(ring);
+        const label = makeLabel(title, color); group.add(label);
+        const node = { id, title, description, color, group, sphere, label, category };
+        nodeMap.set(id, node); nodeGroups.push(node);
+        return node;
+      }
+
+      // Four analytically distinct streams.
+      const streams = [
+        addNode('cosmic', 'Cosmic evolution', 'Physical and planetary conditions provide the broader context: matter, energy, stars, planets and environments. This stream is not a human decision process.', palette.cosmic, new THREE.Vector3(-7.0, 4.2, 0), 0.52, 'Evolutionary stream'),
+        addNode('biological', 'Biological evolution', 'Living systems and inherited biological change produce organisms, including humans. Biological development supports capabilities but is not identical to learning or cultural change.', palette.biological, new THREE.Vector3(-7.0, 1.45, 0), 0.52, 'Evolutionary stream'),
+        addNode('interpretation', 'Human interpretation', 'Thinking, understanding, memory, feeling, imagination and learning shape how people interpret conditions. Cognitive and affective mechanisms require their own investigation.', palette.interpretation, new THREE.Vector3(-7.0, -1.45, 0), 0.52, 'Evolutionary stream'),
+        addNode('civilization', 'Civilization', 'Collective cultural, technological, economic, legal and institutional change shapes the arrangements through which people coordinate and manage resources.', palette.civilization, new THREE.Vector3(-7.0, -4.2, 0), 0.52, 'Evolutionary stream')
+      ];
+
+      // Distributed decision nodes: deliberately no single central command node.
+      const decisions = [
+        addNode('individual', 'Individuals', 'People make decisions within their biological capacities, knowledge, relationships, constraints and available authority.', palette.decision, new THREE.Vector3(-1.8, 3.15, 0.4), 0.37, 'Distributed decision network'),
+        addNode('family', 'Families', 'Family and household decisions coordinate care, daily needs, resources and responses to local conditions.', palette.decision, new THREE.Vector3(-0.15, 1.65, -0.2), 0.37, 'Distributed decision network'),
+        addNode('community', 'Communities', 'Community-level actors aggregate experience, local knowledge, needs and collective responses.', palette.decision, new THREE.Vector3(-1.8, -0.05, 0.35), 0.37, 'Distributed decision network'),
+        addNode('institutions', 'Institutions', 'Organizations and institutions translate rules, budgets, knowledge and authority into operational decisions.', palette.decision, new THREE.Vector3(-0.1, -1.65, -0.25), 0.37, 'Distributed decision network'),
+        addNode('authority', 'Public authorities', 'Public authorities hold particular decision rights and responsibilities. Their reach, information and accountability vary by context.', palette.decision, new THREE.Vector3(-1.8, -3.15, 0.35), 0.37, 'Distributed decision network')
+      ];
+      const external = addNode('external', 'External stakeholders', 'People and systems outside the selected decision-system boundary may provide signals, challenge decisions or experience their consequences. External input is not automatically feedback; a return pathway must be identified.', palette.external, new THREE.Vector3(0.0, -6.05, -0.4), 0.42, 'Cross-boundary interface');
+
+      // Resource-management domains.
+      const resources = [
+        addNode('matter', 'Matter', 'Material constituents, land, water, food, minerals, materials and infrastructure that human systems transform, allocate, distribute and use.', palette.matter, new THREE.Vector3(4.45, 2.7, 0.1), 0.49, 'Management domain'),
+        addNode('energy', 'Energy', 'Energy availability, conversion, transfer, distribution and use. Physical constraints and infrastructure shape what can be done.', palette.energy, new THREE.Vector3(4.45, 0, 0.1), 0.49, 'Management domain'),
+        addNode('space', 'Space', 'Spatial settings, boundaries, territory, land use, settlements, networks and access. Distance is separately highlighted as a factor that can affect interaction and feedback.', palette.space, new THREE.Vector3(4.45, -2.7, 0.1), 0.49, 'Management domain')
+      ];
+
+      const outcomes = [
+        addNode('life', 'Human life', 'Assess population-experienced conditions: safety, health, basic access, security and continuity of everyday life. Aggregate performance can conceal unequal outcomes.', palette.life, new THREE.Vector3(8.25, 1.65, 0.2), 0.52, 'Outcome'),
+        addNode('development', 'Human development', 'Assess capabilities, opportunities, learning, participation and the ability to improve living conditions over time. Intended and unintended consequences must both be examined.', palette.development, new THREE.Vector3(8.25, -1.65, 0.2), 0.52, 'Outcome')
+      ];
+
+      // A soft boundary around the decision network; cross-boundary feedback crosses this visual boundary.
+      const boundaryPoints = [];
+      for (let i = 0; i <= 100; i++) { const a = i / 100 * Math.PI * 2; boundaryPoints.push(new THREE.Vector3(-0.65 + Math.cos(a) * 2.45, Math.sin(a) * 4.05, -1.15)); }
+      const boundaryGeo = new THREE.BufferGeometry().setFromPoints(boundaryPoints);
+      const boundary = new THREE.Line(boundaryGeo, new THREE.LineBasicMaterial({ color: 0x6f9eb4, transparent: true, opacity: 0.28 })); scene.add(boundary);
+
+      const titleSprites = [];
+      function addTitle(text, x, y, color = 0x9db4c8) {
+        const s = makeLabel(text, color); s.scale.set(3.0, 0.46, 1); s.position.set(x, y, -0.4); scene.add(s); titleSprites.push(s);
+      }
+      addTitle('EVOLUTIONARY STREAMS', -7.0, 6.15, 0xd8b36e);
+      addTitle('DISTRIBUTED DECISION NETWORK', -0.6, 5.95, 0x72d1ce);
+      addTitle('MANAGEMENT OF M · E · S', 4.45, 4.4, 0xc4d1dc);
+      addTitle('HUMAN OUTCOMES', 8.2, 3.05, 0x8dcae3);
+
+      const edges = [];
+      function edge(from, to, type, color, arc = 0.55, zLift = 0.1, label = '') { edges.push({ from, to, type, color, arc, zLift, label }); }
+      // Stream-to-decision links: each stream touches different parts of the distributed network.
+      edge('cosmic', 'individual', 'stream', palette.cosmic, 0.8); edge('cosmic', 'institutions', 'stream', palette.cosmic, 1.8, -0.2);
+      edge('biological', 'individual', 'stream', palette.biological, -0.15); edge('biological', 'family', 'stream', palette.biological, 0.35);
+      edge('interpretation', 'individual', 'stream', palette.interpretation, 0.0); edge('interpretation', 'community', 'stream', palette.interpretation, -0.5);
+      edge('civilization', 'institutions', 'stream', palette.civilization, 0.2); edge('civilization', 'authority', 'stream', palette.civilization, -0.15);
+      // Distributed links between decision nodes.
+      edge('individual', 'family', 'network', palette.decision, 0.45); edge('family', 'community', 'network', palette.decision, -0.25);
+      edge('community', 'institutions', 'network', palette.decision, 0.35); edge('institutions', 'authority', 'network', palette.decision, -0.25);
+      edge('individual', 'community', 'network', palette.decision, 1.05, 0.4); edge('family', 'institutions', 'network', palette.decision, -0.85, -0.3);
+      // Decision network -> resource management.
+      edge('individual', 'matter', 'management', palette.matter, 1.0); edge('family', 'matter', 'management', palette.matter, 0.2);
+      edge('community', 'energy', 'management', palette.energy, 0.6); edge('institutions', 'energy', 'management', palette.energy, 0.0);
+      edge('institutions', 'space', 'management', palette.space, -0.25); edge('authority', 'space', 'management', palette.space, -0.9);
+      edge('authority', 'matter', 'management', palette.matter, 1.8, -0.2);
+      // M, E, S -> human life and development outcomes.
+      resources.forEach(r => { outcomes.forEach(o => edge(r.id, o.id, 'outcome', r.color, 0.38, 0.12)); });
+      // Within-system feedback and cross-boundary feedback are distinct routes.
+      edge('life', 'community', 'intra', palette.cyan, -4.8, 1.2, 'F_intra');
+      edge('development', 'family', 'intra', palette.cyan, -5.5, -1.1, 'F_intra');
+      edge('life', 'external', 'cross', palette.external, -6.6, 1.4, 'F_cross');
+      edge('development', 'external', 'cross', palette.external, -5.8, -1.0, 'F_cross');
+      edge('external', 'authority', 'cross', palette.external, -1.8, 1.2, 'F_cross');
+
+      const linksGroup = new THREE.Group(); scene.add(linksGroup);
+      function getNodePosition(id) { return nodeMap.get(id).group.position.clone(); }
+      function rebuildLinks() {
+        while (linksGroup.children.length) {
+          const obj = linksGroup.children[0];
+          linksGroup.remove(obj);
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) obj.material.dispose();
+        }
+        linkObjects.length = 0; flowParticles.length = 0;
+        edges.forEach((e, index) => {
+          const start = getNodePosition(e.from), end = getNodePosition(e.to);
+          const midX = (start.x + end.x) / 2;
+          const lift = e.arc;
+          const p1 = new THREE.Vector3(midX, (start.y + end.y) / 2 + lift, start.z + e.zLift + 0.9);
+          const p2 = new THREE.Vector3(midX, (start.y + end.y) / 2 + lift, end.z + e.zLift + 0.9);
+          const curve = new THREE.CubicBezierCurve3(start, p1, p2, end);
+          const geometry = new THREE.TubeGeometry(curve, 42, e.type === 'intra' || e.type === 'cross' ? 0.022 : 0.014, 5, false);
+          const opacity = e.type === 'cross' ? 0.72 : e.type === 'intra' ? 0.68 : e.type === 'network' ? 0.37 : 0.42;
+          const material = new THREE.MeshBasicMaterial({ color: e.color, transparent: true, opacity, depthWrite: false });
+          const tube = new THREE.Mesh(geometry, material); tube.userData.edge = e; linksGroup.add(tube);
+          const particle = new THREE.Mesh(new THREE.SphereGeometry(e.type === 'cross' || e.type === 'intra' ? 0.075 : 0.055, 12, 10), new THREE.MeshBasicMaterial({ color: e.color, transparent: true, opacity: 0.95 }));
+          linksGroup.add(particle);
+          linkObjects.push({ curve, tube, particle, edge: e, phase: (index * 0.137) % 1 });
+          flowParticles.push(particle);
+        });
+        updateLayerVisibility();
+      }
+      function applyDistance() {
+        const d = (distance - 42) / 100;
+        streams.forEach((n, i) => { n.group.position.x = -7.0 - d * 2.1; });
+        decisions.forEach((n, i) => { n.group.position.x = ([-1.8, -0.15, -1.8, -0.1, -1.8][i]) + d * 0.2; });
+        resources.forEach(n => { n.group.position.x = 4.45 + d * 1.45; });
+        outcomes.forEach(n => { n.group.position.x = 8.25 + d * 2.05; });
+        external.group.position.x = 0 + d * 0.3;
+        rebuildLinks();
+      }
+      function updateLayerVisibility() {
+        linkObjects.forEach(item => {
+          const isFeedback = item.edge.type === 'intra' || item.edge.type === 'cross';
+          item.tube.visible = !isFeedback || showFeedback;
+          item.particle.visible = showParticles && (!isFeedback || showFeedback);
+        });
+        allLabels.forEach(label => { label.visible = showLabels; });
+      }
+      rebuildLinks();
+
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      const selectedTitle = document.getElementById('selectedTitle');
+      const selectedText = document.getElementById('selectedText');
+      function selectNode(node) {
+        if (!node) return;
+        selectedTitle.textContent = node.title;
+        selectedText.textContent = node.description;
+        nodeGroups.forEach(n => { n.sphere.scale.setScalar(n.id === node.id ? 1.2 : 1); });
+        setStatus(`${node.category} · Selected: ${node.title}`);
+      }
+      function onPointerDown(event) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(clickable, false);
+        if (hits.length) selectNode(nodeMap.get(hits[0].object.userData.nodeId));
+      }
+      renderer.domElement.addEventListener('pointerdown', onPointerDown);
+
+      const distanceInput = document.getElementById('distanceRange');
+      const latencyInput = document.getElementById('latencyRange');
+      distanceInput.addEventListener('input', () => { distance = Number(distanceInput.value); document.getElementById('distanceValue').textContent = `${distance} / 100`; applyDistance(); });
+      latencyInput.addEventListener('input', () => { delay = Number(latencyInput.value); document.getElementById('latencyValue').textContent = `${delay} / 100`; });
+      document.getElementById('showFeedback').addEventListener('change', e => { showFeedback = e.target.checked; updateLayerVisibility(); });
+      document.getElementById('showLabels').addEventListener('change', e => { showLabels = e.target.checked; updateLayerVisibility(); });
+      document.getElementById('showParticles').addEventListener('change', e => { showParticles = e.target.checked; updateLayerVisibility(); });
+      document.getElementById('resetView').addEventListener('click', () => {
+        distance = 42; delay = 38; distanceInput.value = '42'; latencyInput.value = '38'; document.getElementById('distanceValue').textContent = '42 / 100'; document.getElementById('latencyValue').textContent = '38 / 100'; applyDistance();
+        camera.position.set(0, 0.35, window.innerWidth < 650 ? 35 : 21); controls.target.set(0, 0, 0); controls.update();
+        selectNode({ id: 'architecture', title: 'The whole architecture', category: 'Overview', description: 'Four interacting evolutionary streams shape conditions and capabilities. Human decisions are distributed across people and institutions; they influence resource management, outcomes and subsequent feedback.' });
+      });
+      document.getElementById('pauseFlow').addEventListener('click', e => { flowPaused = !flowPaused; e.currentTarget.textContent = flowPaused ? 'Resume flow' : 'Pause flow'; });
+      document.getElementById('autoRotate').addEventListener('click', e => { autoRotate = !autoRotate; controls.autoRotate = autoRotate; controls.autoRotateSpeed = 0.55; e.currentTarget.textContent = `Auto-rotate: ${autoRotate ? 'on' : 'off'}`; });
+
+      function resize() {
+        const w = Math.max(1, host.clientWidth), h = Math.max(1, host.clientHeight);
+        camera.aspect = w / h; camera.position.z = w < 650 ? 35 : w < 1050 ? 24 : 21; camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+      const resizeObserver = new ResizeObserver(resize); resizeObserver.observe(stage); resize();
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function animate(now) {
+        const seconds = now * 0.001; const dt = Math.min(0.05, (now - lastTime) * 0.001 || 0.016); lastTime = now;
+        controls.update();
+        if (!flowPaused && showParticles && !reducedMotion) {
+          const speed = (0.14 + (100 - delay) / 100 * 0.58);
+          linkObjects.forEach(item => {
+            const t = (seconds * speed + item.phase) % 1;
+            item.particle.position.copy(item.curve.getPointAt(t));
+          });
+        }
+        if (!reducedMotion) {
+          nodeGroups.forEach((n, i) => { n.group.rotation.y = Math.sin(seconds * 0.35 + i) * 0.06; });
+          stars.rotation.y = seconds * 0.004;
+        }
+        renderer.render(scene, camera);
+      }
+      renderer.setAnimationLoop(animate);
+      selectNode({ id: 'architecture', title: 'The whole architecture', category: 'Overview', description: 'Four interacting evolutionary streams shape conditions and capabilities. Human decisions are distributed across people and institutions; they influence resource management, outcomes and subsequent feedback.' });
+      setStatus(`Three.js r${THREE.REVISION} initialized · ${nodeGroups.length} selectable nodes · ${edges.length} conceptual pathways`);
+      window.addEventListener('beforeunload', () => { resizeObserver.disconnect(); controls.dispose(); renderer.dispose(); });
+    } catch (error) {
+      console.error('JPN 3D explorer initialization failed:', error);
+      fallbackEl.style.display = 'block';
+      setStatus('3D renderer unavailable · showing an explanatory 2D fallback');
+    }
+  </script>
+</body>
+</html>
