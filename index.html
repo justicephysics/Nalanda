@@ -105,6 +105,11 @@
     .stage b { display: block; color: var(--gold); font-size: .8rem; margin-bottom: 6px; }
     .stage span { font-size: .91rem; color: var(--text); }
     .project-card { display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: start; background: linear-gradient(135deg, #172b40, #122033); border: 1px solid rgba(145,201,223,.24); border-radius: 22px; padding: clamp(22px,4vw,36px); }
+    .explorer-launch { display:grid; grid-template-columns:1fr auto; align-items:center; gap:24px; margin-top:28px; padding:clamp(22px,4vw,32px); border-radius:20px; border:1px solid rgba(145,201,223,.30); background:radial-gradient(circle at 78% 50%,rgba(145,201,223,.12),transparent 36%),linear-gradient(135deg,#162b40,#101d2d); }
+    .explorer-launch h3 { font-size:1.35rem; margin:9px 0 8px; }
+    .explorer-launch p { color:var(--muted); margin:0; max-width:760px; }
+    .explorer-launch .explorer-caution { color:var(--faint); font-size:.82rem; margin-top:10px; }
+    .explorer-launch .btn { white-space:nowrap; }
     .status { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 6px 10px; background: rgba(213,177,109,.12); color: #e7c98f; font-size: .75rem; font-weight: 750; }
     .status:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
     .project-card h3 { font-size: 1.55rem; margin: 13px 0 9px; }
@@ -161,6 +166,8 @@
       .stages { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .project-card { grid-template-columns: 1fr; }
       .project-card .btn { justify-self: start; }
+      .explorer-launch { grid-template-columns:1fr; }
+      .explorer-launch .btn { justify-self:start; }
       .integrity { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .repo-item { align-items: flex-start; flex-direction: column; }
     }
@@ -185,6 +192,7 @@
         <a href="#repository">Open Repository</a>
         <a href="#collaborate">Collaboration</a>
         <a href="#knowledge">Knowledge Library</a>
+        <a href="interactive-systems-explorer.html">3D Explorer</a>
       </nav>
       <a class="nav-cta" href="#collaborate">Work with JPN <span aria-hidden="true">↗</span></a>
     </div>
@@ -199,6 +207,7 @@
         <div class="hero-actions">
           <a class="btn" href="#research">Explore the research <span aria-hidden="true">↓</span></a>
           <a class="btn secondary" href="#knowledge">Explore Knowledge Library</a>
+          <a class="btn secondary" href="interactive-systems-explorer.html">Open 3D Explorer ↗</a>
         </div>
         <p class="hero-note"><strong>Our working principle:</strong> One dot at a time. One connection at a time. One verified connection at a time.</p>
       </div>
@@ -207,7 +216,7 @@
     <div class="principle-band">
       <div class="wrap principle-inner">
         <p><strong>JPN analytical framework</strong> · A common lens for investigating systems at different scales.</p>
-        <div class="formula">Conditionₙ(t) { Interactionₙ[(M, E, S), (Feedback, Time)] }</div>
+        <div class="formula">Conditionₙ(t) { Interactionₙ[(M, E, S), (Fᵢₙₜᵣₐ, F꜀ᵣₒₛₛ, D, T)] }</div>
       </div>
     </div>
 
@@ -221,9 +230,9 @@
         <div class="two-col">
           <div class="engine-card">
             <div class="kicker">Unified analytical framework</div>
-            <div class="equation">Condition<sub>n</sub>(t) {<br>&nbsp; Interaction<sub>n</sub>[(M, E, S),<br>&nbsp; (Feedback, Time)]<br>}</div>
-            <p>The framework is used as an organizing structure. The mechanisms must be identified and verified separately at physical, biological, human and civilizational levels.</p>
-            <div class="pill-row"><span class="pill">Matter</span><span class="pill">Energy</span><span class="pill">Space</span><span class="pill">Feedback</span><span class="pill">Time</span></div>
+            <div class="equation">Condition<sub>n</sub>(t) {<br>&nbsp; Interaction<sub>n</sub>[(M, E, S),<br>&nbsp; (F<sub>intra</sub>, F<sub>cross</sub>, D, T)]<br>}</div>
+            <p>The framework is an organizing structure, not a universal physical law. Internal and cross-boundary feedback, distance and time are investigated according to each selected system boundary. Their mechanisms must be established separately.</p>
+            <div class="pill-row"><span class="pill">Matter</span><span class="pill">Energy</span><span class="pill">Space</span><span class="pill">Internal feedback</span><span class="pill">Cross-boundary feedback</span><span class="pill">Distance</span><span class="pill">Time</span></div>
           </div>
           <div>
             <h3>Our research method</h3>
@@ -240,6 +249,15 @@
             </div>
           </div>
         </div>
+        <article class="explorer-launch">
+          <div>
+            <div class="num">INTERACTIVE DEMONSTRATOR 01 · THREE.JS</div>
+            <h3>Four evolutionary streams → distributed human decision network</h3>
+            <p>Rotate and explore the conceptual architecture: evolutionary streams, distributed decision nodes, management of Matter, Energy and Space, human outcomes, and internal and cross-boundary feedback.</p>
+            <p class="explorer-caution">Conceptual visualization only. It does not claim to be a validated causal model or predictive simulation.</p>
+          </div>
+          <a class="btn" href="interactive-systems-explorer.html">Explore the 3D model ↗</a>
+        </article>
         <div style="margin-top:30px" class="grid-3">
           <article class="card">
             <div class="icon" aria-hidden="true">◎</div>
@@ -294,9 +312,9 @@
         </div>
         <div class="grid-2">
           <div class="repository-list">
-            <div class="repo-item"><div><strong>Research protocol</strong><span>Method, evidence standards and validation workflow</span></div><a href="https://github.com/justicephysics/Nalanda" target="_blank" rel="noopener">Repository ↗</a></div>
-            <div class="repo-item"><div><strong>Research documents</strong><span>Working papers, notes and provisional findings</span></div><a href="https://github.com/justicephysics/Nalanda" target="_blank" rel="noopener">Browse ↗</a></div>
-            <div class="repo-item"><div><strong>Code and interactive maps</strong><span>Reproducible visualizations and research tools</span></div><a href="https://github.com/justicephysics/Nalanda" target="_blank" rel="noopener">Browse ↗</a></div>
+            <div class="repo-item"><div><strong>JPN HumanOS 2.0 Research Protocol · v1.1</strong><span>Current working methodology · <a href="docs/archive/JPN_Justice_Physics_Nalanda_HumanOS_Research_Protocol_v1_0.docx" download>Version 1.0 archive</a> retained for research history</span></div><a href="docs/JPN_Justice_Physics_Nalanda_HumanOS_Research_Protocol_v1_1.docx" download>Download v1.1 ↓</a></div>
+            <div class="repo-item"><div><strong>Research documents</strong><span>Working papers, notes and provisional findings</span></div><a href="https://github.com/justicephysics/Nalanda" target="_blank" rel="noopener">Browse repository ↗</a></div>
+            <div class="repo-item"><div><strong>Code and interactive maps</strong><span>Three.js demonstrator and future reproducible research tools</span></div><a href="interactive-systems-explorer.html">Open 3D Explorer ↗</a></div>
           </div>
           <div class="card">
             <h3>How to read JPN research</h3>
@@ -316,6 +334,7 @@
           <h2>Bring a discipline. Examine a connection. Build evidence together.</h2>
           <p>JPN welcomes people and organizations who can review, challenge, validate or contribute to defined research activities. Collaboration requests should identify the relevant project and the contribution being offered.</p>
         </div>
+        <div class="callout" style="margin-bottom:20px"><strong>Stakeholder relevance:</strong> JPN research should make complex connections understandable and useful to scientists, policymakers, administrators, farmers, communities, NGOs, businesses and citizens—not just theoretical researchers. Every important connection should be explainable both mechanistically and through its real-world consequences for affected stakeholders.</div>
         <div class="grid-3">
           <article class="collab-card"><div class="icon" aria-hidden="true">⌕</div><h3>Researchers &amp; academics</h3><p>Review research questions, methods, disciplinary interfaces, evidence and alternative explanations.</p></article>
           <article class="collab-card"><div class="icon" aria-hidden="true">⌘</div><h3>Technical contributors</h3><p>Contribute GIS, data science, software, visualization, AI, documentation or reproducibility expertise.</p></article>
@@ -449,7 +468,7 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <div><strong style="color:var(--text)">JPN — Justice Physics, Nalanda</strong><br>Independent, open research initiative.</div>
-      <div>Research · Knowledge · Collaboration<br><a href="#knowledge">Knowledge Library</a> · <a href="https://github.com/justicephysics/Nalanda" target="_blank" rel="noopener">GitHub repository</a> · <a href="mailto:mukesh.justicephysics@gmail.com">Email</a></div>
+      <div>Research · Knowledge · Collaboration<br><a href="#knowledge">Knowledge Library</a> · <a href="interactive-systems-explorer.html">3D Explorer</a> · <a href="docs/JPN_Justice_Physics_Nalanda_HumanOS_Research_Protocol_v1_1.docx" download>Research Protocol v1.1</a> · <a href="https://github.com/justicephysics/Nalanda" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:mukesh.justicephysics@gmail.com">Email</a></div>
       <div>© <span id="year"></span> JPN. Research conclusions remain open to review.</div>
     </div>
   </footer>
